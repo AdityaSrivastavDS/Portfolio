@@ -1,9 +1,10 @@
 .case-list--archive {
-  gap: 1.2rem;
+  gap: 2.4rem;
 }
 
 .project-directory {
   padding-top: 3rem;
+  padding-bottom: 5rem;
 }
 
 .case-list--archive .case-card {

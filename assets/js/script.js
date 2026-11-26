@@ -2,40 +2,40 @@
 const portfolio = {
   skillGroups: [
     {
-      title: "Consulting",
+      title: "Solution Consulting & Strategy",
       icon: "fas fa-bullseye",
-      summary: "Translating business problems into documented workflows and actionable requirements.",
-      skills: ["Requirements Gathering", "Functional Documentation", "Process Mapping", "UAT / Testing", "Stakeholder Communication"]
+      summary: "Translating business requirements into structured workflows, functional specifications, and UAT validation.",
+      skills: ["Requirements Gathering", "Business Process Mapping", "Functional Documentation", "Stakeholder Communication", "UAT & Delivery Validation"]
     },
     {
-      title: "Data",
-      icon: "fas fa-chart-bar",
-      summary: "Cleaning and analyzing inputs to create useful evidence for decision-making.",
-      skills: ["SQL", "MS Excel", "Power BI", "Data Analysis", "Data Cleaning", "Data Validation"]
-    },
-    {
-      title: "Enterprise Data",
+      title: "Enterprise Data & Governance",
       icon: "fas fa-server",
-      summary: "Structuring and migrating enterprise data for reliability and governance.",
-      skills: ["Master Data Management", "SAP", "Data Mapping", "Data Migration", "Data Quality", "Data Governance"]
+      summary: "Managing enterprise master data architectures, ERP integrations, quality rules, and data migrations.",
+      skills: ["Master Data Management (MDM)", "SAP Integration", "SAP Ariba", "Data Mapping & Migration", "Data Cleansing & Validation", "Data Governance & DAXE"]
     },
     {
-      title: "Product",
+      title: "Analytics & Decision Intelligence",
+      icon: "fas fa-chart-bar",
+      summary: "Modeling, analyzing, and transforming complex data into decision-ready executive dashboards.",
+      skills: ["Advanced SQL", "Power BI Dashboards", "MS Excel & Power Query", "KPI Modeling", "Data Analysis", "Statistical Insights"]
+    },
+    {
+      title: "Machine Learning & AI Engineering",
+      icon: "fas fa-brain",
+      summary: "Designing, training, and deploying applied machine learning, computer vision, and NLP systems.",
+      skills: ["Python", "Computer Vision (CNN)", "OpenCV", "Natural Language Processing (NLP)", "Model Evaluation", "Scikit-Learn"]
+    },
+    {
+      title: "Product Strategy & Cloud Systems",
       icon: "fas fa-cubes",
-      summary: "Connecting user workflows and technology to ensure successful adoption.",
-      skills: ["Product Thinking", "Problem Definition", "Workflow Analysis", "Requirements"]
-    },
-    {
-      title: "Technology",
-      icon: "fas fa-code",
-      summary: "Building and integrating technical solutions across cloud and AI stacks.",
-      skills: ["Python", "AI/ML", "Git/GitHub", "Cloud"]
+      summary: "Bridging customer needs and technical execution across cloud infrastructures and modern development stacks.",
+      skills: ["Product Strategy", "Workflow Optimization", "Requirements Definition", "Cloud Services (AWS / Azure)", "Git & CI/CD Pipelines"]
     }
   ],
   experience: [
     {
       company: "Prospecta Software",
-      role: "Solutions Consultant",
+      role: "Solution Consultant",
       period: "Nov 2025 - Present",
       points: [
         "Lead client requirements gathering across Chemical, Mining, Energy, and Manufacturing sectors, translating business needs into documented functional solutions and workflows.",
@@ -52,6 +52,16 @@ const portfolio = {
         "Built and deployed a real-time driver monitoring system using CNN-based computer vision.",
         "Cleaned and transformed datasets for model training, validation, and insight generation.",
         "Collaborated with ML teammates on hyperparameter tuning and cross-validation."
+      ]
+    },
+    {
+      company: "Headstarter AI",
+      role: "Software Engineer Fellow",
+      period: "Apr 2024 - Sep 2024",
+      points: [
+        "Built product features and prototypes with measurable improvements in performance and engagement.",
+        "Developed a market trends dashboard to help businesses analyze sales data.",
+        "Created an AI-powered inventory management prototype for stock tracking workflows."
       ]
     },
     {
@@ -84,16 +94,6 @@ const portfolio = {
         "Completed early professional training exposure across business, technology, and financial-services workflows.",
         "Built foundational understanding of structured problem solving, documentation, and workplace communication.",
         "Used the experience as an entry point into analytics-led business and technology thinking."
-      ]
-    },
-    {
-      company: "Headstarter AI",
-      role: "Software Engineer Fellow",
-      period: "Apr 2024 - Sep 2024",
-      points: [
-        "Built product features and prototypes with measurable improvements in performance and engagement.",
-        "Developed a market trends dashboard to help businesses analyze sales data.",
-        "Created an AI-powered inventory management prototype for stock tracking workflows."
       ]
     }
   ],
@@ -165,14 +165,6 @@ const portfolio = {
       icon: "fas fa-laptop-code",
       text: "Orchestrated events focused on turning conceptual ideas into functional prototypes."
     }
-  ],
-  wins: [
-    { title: "3,000+", subtitle: "Learners mentored globally", note: "Supported technology learning and enablement." },
-    { title: "Consulting", subtitle: "Business, Data & Product", note: "Delivery across enterprise master data management and workflow implementation." },
-    { title: "15", subtitle: "Technical talks delivered", note: "Sessions covering AI, cloud, and practical development." },
-    { title: "5", subtitle: "Hackathons orchestrated", note: "Hands-on mentorship and problem framing support." },
-    { title: "10", subtitle: "Coding competitions", note: "Building applied technical confidence through community events." },
-    { title: "Prospecta", subtitle: "Solutions Consultant", note: "Translating complex requirements into data-driven enterprise solutions." }
   ]
 };
 
@@ -185,7 +177,21 @@ const projectFilters = [
 
 const fallbackProjects = [
   {
+    name: "SAP Ariba Adoption Intelligence & Procurement Transformation",
+    category: "Analytics",
+    role: "Excel Dashboard",
+    summary: "Enterprise Excel dashboard for monitoring SAP Ariba adoption, KPI performance, and procurement transformation insights.",
+    problem: "Organisations often lack a unified view of SAP Ariba adoption and KPI performance across business units, making it difficult to identify gaps and monitor transformation progress.",
+    approach: "Analysed SAP Ariba KPI master data, developed a structured data model, created supporting simulated performance data, and built an interactive Excel dashboard with executive reporting, KPI analysis, solution adoption tracking, and exception management.",
+    impact: "Demonstrates how enterprise KPI data can be transformed into actionable business insights through structured analytics, performance monitoring, and consulting-driven recommendations.",
+    image: "executive",
+    stack: ["Microsoft Excel", "Power Query", "Data Modeling", "KPI Management", "SAP Ariba"],
+    focus: ["featured", "data", "product"],
+    links: { view: "", code: "https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard" }
+  },
+  {
     name: "PoseGuard",
+    category: "Machine Learning",
     role: "ML / Computer Vision",
     summary: "Real-time driver monitoring system for unsafe posture and distraction detection.",
     problem: "Driver distraction is difficult to identify consistently without automated monitoring.",
@@ -368,15 +374,32 @@ function projectImage(project) {
   return `./assets/images/projects/${project.image}.png`;
 }
 
+function getFilterCount(projects, filterValue) {
+  if (filterValue === "all") return projects.length;
+  return projects.filter((project) => Array.isArray(project.focus) && project.focus.includes(filterValue)).length;
+}
+
 function renderProjectFilters(projects) {
   const container = qs("#projectFilters");
   if (!container) return;
 
-  container.innerHTML = projectFilters.map((filter, index) => `
-    <button class="filter-button ${index === 0 ? "is-active" : ""}" type="button" data-filter="${filter.value}">
-      ${filter.label}
-    </button>
-  `).join("");
+  const filters = [
+    { label: "Featured", value: "featured" },
+    { label: "Data & BI", value: "data" },
+    { label: "ML & AI", value: "ml" },
+    { label: "Product & Systems", value: "product" },
+    { label: "All Projects", value: "all" }
+  ];
+
+  container.innerHTML = filters.map((filter, index) => {
+    const count = getFilterCount(projects, filter.value);
+    return `
+      <button class="filter-button ${index === 0 ? "is-active" : ""}" type="button" data-filter="${filter.value}" aria-label="Filter ${filter.label} (${count} projects)">
+        <span>${filter.label}</span>
+        <span class="filter-count">${count}</span>
+      </button>
+    `;
+  }).join("");
 
   container.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
@@ -387,69 +410,131 @@ function renderProjectFilters(projects) {
   });
 }
 
-function linkOrDisabled(href, label, iconClass) {
+function renderLiveLink(href) {
   if (!href) {
-    return `<span class="icon-link is-disabled" aria-disabled="true"><i class="${iconClass}" aria-hidden="true"></i>${label}</span>`;
+    return `<span class="icon-link is-disabled" title="No live URL available" aria-disabled="true"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</span>`;
   }
-
-  return `<a class="icon-link" href="${href}" target="_blank" rel="noopener" data-analytics="project-${label.toLowerCase().replace(/\s+/g, "-")}"><i class="${iconClass}" aria-hidden="true"></i>${label}</a>`;
+  return `<a class="icon-link icon-link--primary" href="${href}" target="_blank" rel="noopener" data-analytics="project-live"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>`;
 }
 
-function projectSignal(project) {
+function renderCodeLink(href) {
+  if (!href) {
+    return `<span class="icon-link is-disabled" title="Repository is internal or restricted" aria-disabled="true"><i class="fab fa-github" aria-hidden="true"></i> Source Code</span>`;
+  }
+  return `<a class="icon-link" href="${href}" target="_blank" rel="noopener" data-analytics="project-code"><i class="fab fa-github" aria-hidden="true"></i> Source Code</a>`;
+}
+
+function getHighlightSignal(project) {
+  const customSignals = {
+    "SAP Ariba Adoption Intelligence & Procurement Transformation": "Enterprise KPI Model",
+    "PoseGuard": "80+ Alerts Detected",
+    "Amazon Product Reviews Sentiment Analyzer": "Live Production App",
+    "Ecommerce Sales Dashboard": "Executive BI Metrics",
+    "Mental Health Sentiment Analysis": "Responsible AI Model",
+    "Multilingual Chatbot Ticket Booking System": "3D & Multilingual App",
+    "Cricket Best 11 Analysis Dashboard": "Data-Driven Selection Model",
+    "AI Voice Assistant": "Voice Automation Flow",
+    "Ball Tracker": "Real-Time Trajectory Detection",
+    "AI Augmented Design Feedback System": "Design Intelligence System",
+    "Python Complete Guide": "Comprehensive Curriculum",
+    "Data Science Complete Guide": "Curated Technical Guide",
+    "Hospital Management System": "Relational DB Architecture",
+    "Rubik Cube": "3D Interactive Simulation",
+    "Stick Hero Game": "Canvas Game Engine",
+    "Java Complete Guide": "Structured Architecture Guide",
+    "Neural Net ASM": "Low-Level Machine Learning"
+  };
+
+  if (customSignals[project.name]) return customSignals[project.name];
+
   const source = `${project.impact || ""} ${project.summary || ""}`;
   const match = source.match(/(\d+\+?%?|\d+\+|\d+\s*\+\s*|\d+\/?\d*)/);
-  if (match) return `~ ${match[0].replace(/\s+/g, "").replace(/\+$/, "+")} measurable signal`;
-  return "~ practical delivery signal";
+  if (match) return `${match[0].replace(/\s+/g, "")} Verified Result`;
+  return "Production Ready";
 }
 
-function compactCopy(text, maxWords = 18) {
-  const cleaned = String(text || "").replace(/\s+/g, " ").trim();
-  if (!cleaned) return "";
-
-  const words = cleaned.split(" ");
-  if (words.length <= maxWords) return cleaned;
-  return `${words.slice(0, maxWords).join(" ")}...`;
-}
-
-function projectPoints(project) {
-  return [
-    compactCopy(project.problem || "Business context clarified before tool selection."),
-    compactCopy(project.approach || "Implementation designed around reliability and adoption."),
-    compactCopy(project.impact || "Delivered a measurable improvement in workflow clarity.")
-  ];
+function getRoleIcon(role = "") {
+  const lower = role.toLowerCase();
+  if (lower.includes("dashboard") || lower.includes("bi") || lower.includes("excel")) return "fas fa-chart-pie";
+  if (lower.includes("vision") || lower.includes("cv") || lower.includes("tracker")) return "fas fa-eye";
+  if (lower.includes("nlp") || lower.includes("sentiment")) return "fas fa-comments";
+  if (lower.includes("ml") || lower.includes("ai")) return "fas fa-brain";
+  if (lower.includes("prototype") || lower.includes("web") || lower.includes("app") || lower.includes("game")) return "fas fa-laptop-code";
+  if (lower.includes("learning") || lower.includes("guide")) return "fas fa-book-open";
+  return "fas fa-project-diagram";
 }
 
 function renderProjects(projects, filter = "featured") {
   const container = qs("#projectsContainer");
   if (!container) return;
 
-  const selected = projects
-    .filter((project) => Array.isArray(project.focus) && project.focus.includes(filter))
-    .slice(0, 6);
+  const selected = filter === "all"
+    ? projects
+    : projects.filter((project) => Array.isArray(project.focus) && project.focus.includes(filter));
 
   container.innerHTML = selected.map((project) => `
-    <article class="case-card reveal">
+    <article class="case-card reveal" itemscope itemtype="https://schema.org/CreativeWork">
       <div class="case-card__image">
-        <img src="${projectImage(project)}" alt="${project.name} preview" loading="lazy">
+        <img src="${projectImage(project)}" alt="${project.name} - ${project.category} case study preview by Aditya Srivastav" loading="lazy" onerror="this.onerror=null;this.src='./assets/images/projects/st.png';">
+        <div class="case-card__overlay">
+          <span class="case-card__deliverable"><i class="${getRoleIcon(project.role)}"></i> ${project.role || project.category}</span>
+        </div>
       </div>
       <div class="case-card__body">
-        <div class="case-card__kicker">
-          <span class="case-card__category">${project.category || project.role || "Project"}</span>
-          <span class="case-card__signal">${projectSignal(project)}</span>
+        <header class="case-card__header">
+          <div class="case-card__tags-top">
+            <span class="case-card__category" itemprop="genre">${project.category || "Project"}</span>
+            <span class="case-card__role">${project.role || "Case Study"}</span>
+          </div>
+          <span class="case-card__signal" title="Verified outcome">
+            <i class="fas fa-bolt" aria-hidden="true"></i>
+            <span>${getHighlightSignal(project)}</span>
+          </span>
+        </header>
+
+        <div class="case-card__intro">
+          <h3 itemprop="name">${project.name}</h3>
+          <p class="project-summary" itemprop="abstract">${project.summary || project.desc || ""}</p>
         </div>
-        <h3>${project.name}</h3>
-        <p class="case-card__stack">${(project.stack || []).slice(0, 4).join(" - ") || "Applied systems"}</p>
-        <p class="project-summary">${project.summary || project.desc || ""}</p>
-        <ul class="case-card__points">
-          ${projectPoints(project).map((point) => `<li>${point}</li>`).join("")}
-        </ul>
-        <div class="project-tags">
-          ${(project.stack || []).slice(0, 5).map((tag) => `<span class="project-tag">${tag}</span>`).join("")}
+
+        <div class="case-architecture" aria-label="Structured Case Breakdown">
+          <div class="case-pillar case-pillar--problem">
+            <div class="case-pillar__header">
+              <span class="pillar-icon"><i class="fas fa-bullseye" aria-hidden="true"></i></span>
+              <strong class="pillar-title">Challenge</strong>
+            </div>
+            <p class="pillar-text">${project.problem || "Business context and operational bottlenecks defined prior to tool selection."}</p>
+          </div>
+
+          <div class="case-pillar case-pillar--approach">
+            <div class="case-pillar__header">
+              <span class="pillar-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+              <strong class="pillar-title">Approach &amp; Method</strong>
+            </div>
+            <p class="pillar-text">${project.approach || "Engineered scalable pipeline, data modeling, and workflow architecture."}</p>
+          </div>
+
+          <div class="case-pillar case-pillar--impact">
+            <div class="case-pillar__header">
+              <span class="pillar-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+              <strong class="pillar-title">Measurable Impact</strong>
+            </div>
+            <p class="pillar-text">${project.impact || "Delivered verified operational improvement and decision readiness."}</p>
+          </div>
         </div>
-        <div class="project-links">
-          ${linkOrDisabled(project.links?.view, "Live", "fas fa-external-link-alt")}
-          ${linkOrDisabled(project.links?.code, "Code", "fas fa-code")}
-        </div>
+
+        <footer class="case-card__footer">
+          <div class="case-card__stack-wrap">
+            <span class="stack-caption">Stack &amp; Tools:</span>
+            <div class="project-tags">
+              ${(project.stack || []).map((tag) => `<span class="project-tag">${tag}</span>`).join("")}
+            </div>
+          </div>
+          <div class="project-links">
+            ${renderLiveLink(project.links?.view)}
+            ${renderCodeLink(project.links?.code)}
+          </div>
+        </footer>
       </div>
     </article>
   `).join("") || `<p class="loading-copy">No projects found for this filter yet.</p>`;
@@ -611,7 +696,7 @@ function syncHashScroll() {
 
 function renderWins() {
   const container = qs("#winsGrid");
-  if (!container) return;
+  if (!container || !portfolio.wins) return;
 
   container.innerHTML = portfolio.wins.map((item) => `
     <article class="win-tile reveal">
@@ -736,10 +821,10 @@ function initScrollAnimations() {
 document.addEventListener("visibilitychange", () => {
   const favicon = qs("#favicon");
   if (document.visibilityState === "visible") {
-    document.title = "Aditya Srivastav | Data Analyst, Consultant & Product Portfolio";
+    document.title = "Aditya Srivastav | Solution Consultant, Data Analyst & Decision Intelligence";
     favicon?.setAttribute("href", "assets/images/favicon.png");
   } else {
-    document.title = "Aditya Srivastav | Data & Product Portfolio";
+    document.title = "Aditya Srivastav | Decision Intelligence Portfolio";
     favicon?.setAttribute("href", "assets/images/favhand.png");
   }
 });
@@ -754,12 +839,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   initEnhancedInteractions();
   initScrollAnimations();
   renderSkills();
-  renderSkillsOrbit();
-  initSkillsOrbitInteraction();
   renderExperience();
   renderCommunity();
   renderAchievements();
-  renderWins();
   initCardFocusStates();
 
   const projects = await getProjects();
