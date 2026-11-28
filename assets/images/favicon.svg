@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0C0D12"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#rim)" stroke-width="1.5"/>
+  <path d="M18 45L26.8 19H31.2L40 45H35.4L33.4 38.4H24.6L22.6 45H18ZM25.9 34.4H32.1L29 24.4L25.9 34.4Z" fill="#F5F3ED"/>
+  <path d="M40.5 41.2C42.2 42.3 44.3 42.9 46.2 42.9C48.8 42.9 50.4 41.7 50.4 39.8C50.4 37.9 48.9 37 45.9 36.1C42.1 35 39.8 33.4 39.8 29.9C39.8 26.2 42.9 23.8 47.1 23.8C49.5 23.8 51.7 24.5 53.3 25.5L51.8 28.9C50.4 28 48.7 27.4 47 27.4C44.7 27.4 43.5 28.5 43.5 29.8C43.5 31.4 44.9 32.2 48.1 33.1C52.1 34.3 54.2 36.1 54.2 39.5C54.2 43.5 50.9 46.4 46.1 46.4C43.3 46.4 40.7 45.6 38.9 44.4L40.5 41.2Z" fill="#E6C77B"/>
+  <circle cx="51" cy="14" r="3" fill="#75DDD5"/>
+  <defs>
+    <linearGradient id="rim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6C77B" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#9672FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#75DDD5" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+</svg>
