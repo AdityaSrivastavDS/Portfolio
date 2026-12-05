@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SAP Ariba case study | Aditya Srivastav</title>
+  <meta name="description" content="A worked procurement analytics case study tracing a Supplier Risk shortfall from an Excel dashboard to one KPI.">
+  <link rel="canonical" href="https://aditya-srivastav-portfolio.netlify.app/projects/sap-ariba/">
+  <meta property="og:title" content="Which procurement area should the team investigate first?">
+  <meta property="og:image" content="https://aditya-srivastav-portfolio.netlify.app/assets/images/projects/executive.png">
+  <link rel="icon" href="../../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/design-system.css">
+  <link rel="stylesheet" href="./study.css">
+</head>
+<body>
+  <a class="skip-link" href="#study">Skip to case study</a>
+  <header class="study-nav">
+    <a href="../../">Aditya Srivastav</a>
+    <a href="../">Project archive ↗</a>
+  </header>
+  <main id="study">
+    <header class="study-intro">
+      <p class="study-label">Procurement analytics · SAP Ariba</p>
+      <h1>Which procurement area should the team investigate first?</h1>
+      <p>Start with Supplier Risk. In the simulated year ending October 2026, it reached 51.7% of target. All five of its KPIs fell below the workbook’s 85% threshold.</p>
+      <a class="study-action" href="https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard/blob/main/SAP_Ariba_Adoption_Intelligence_Dashboard.xlsx">Explore the workbook ↗</a>
+    </header>
+    <article>
+      <section>
+        <h2>What I built</h2>
+        <p>I used an SAP Ariba catalogue of 48 KPI definitions to build an Excel reporting model. I generated monthly performance records for 15 business units so a procurement lead could follow an exception from the executive summary down to the underlying measure.</p>
+      </section>
+      <figure>
+        <a class="dashboard" href="../../assets/images/projects/executive.png" aria-label="Open the full-size executive dashboard">
+          <img src="../../assets/images/projects/executive.png" width="1366" height="840" alt="Executive dashboard for November 2025 through October 2026. The solution table compares achievement, adoption and KPIs meeting target.">
+          <span class="highlight sourcing" aria-hidden="true"></span>
+          <span class="highlight risk" aria-hidden="true"></span>
+        </a>
+        <figcaption><b>Sourcing reached 103.1% of target.</b> Ten of its twelve KPIs met target. <b>Supplier Risk reached 51.7%.</b> None of its five KPIs met target. Both rows use the same period and filters.</figcaption>
+      </figure>
+      <section>
+        <h2>How to read the percentages</h2>
+        <p>Each KPI has its own baseline target. The workbook divides each actual and target by that KPI’s baseline, then divides the sum of normalized actuals by the sum of normalized targets. This lets high-volume counts and smaller measures contribute on comparable scales. A result above 100% means the normalized actual exceeded the normalized target.</p>
+        <p>Adoption answers a different question. It divides records with activity by monitored KPI–business unit–month records. Supplier Risk had activity in 60% of those records, while Sourcing had activity in 100%.</p>
+      </section>
+      <section>
+        <h2>Trace one exception</h2>
+        <ol>
+          <li><strong>Start with the full year.</strong> In Executive Dashboard, select November 2025 through October 2026 and keep the other selectors on All. The view covers 8,640 records.</li>
+          <li><strong>Inspect the five risk measures.</strong> Open Strategic Insights. CS_904, engagement requests with a residual risk calculation, is flagged high severity and reached only 51.9% of target.</li>
+          <li><strong>Check the underlying workflow.</strong> In KPI Performance, inspect CS_904. Compare its actual and target by business unit, then ask the owner whether zeros reflect missing reporting, a rollout still in progress, or an unused workflow.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>What I would recommend</h2>
+        <p>Start with the units reporting zero activity and reconcile one month against the source records. If eligible requests exist and their residual risk calculations are missing, review that step with the workflow owner. If the source contains completed calculations, investigate the reporting feed first.</p>
+        <p>The customers, targets, and performance records are simulated. A client decision would require agreed KPI definitions, production data, and confirmation from the process owner.</p>
+      </section>
+      <footer><a href="https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard">Project files and methodology ↗</a> <a href="../../#work">Back to selected work →</a></footer>
+    </article>
+  </main>
+</body>
+</html>

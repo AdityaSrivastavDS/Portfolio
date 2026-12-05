@@ -32,8 +32,8 @@ export const IMPACT_METRICS = [
   },
   {
     id: "global-verticals",
-    value: 8,
-    suffix: "+ verticals",
+    value: 4,
+    suffix: " profiled sectors",
     label: "Global Enterprise Verticals",
     detail: "Leading discovery, SAP field mapping, MDO workflows, and UAT across Chemical, Mining, Energy, and Manufacturing clients.",
     accent: "aqua",
@@ -44,7 +44,7 @@ export const IMPACT_METRICS = [
     value: 80,
     suffix: "+ builds",
     label: "Systems, BI & AI Builds",
-    detail: "Including 17 featured case studies, 4 live deployed web products, an 8,640-record simulated SAP Ariba KPI workbook, and an 80+ event computer vision system.",
+    detail: "Including 17 public projects, 4 live deployed web products, an 8,640-record simulated SAP Ariba KPI workbook, and an 80+ event computer vision system.",
     accent: "violet",
     visual: "bars"
   },
@@ -59,67 +59,12 @@ export const IMPACT_METRICS = [
   },
   {
     id: "enablement",
-    value: 400,
+    value: 150,
     suffix: "+",
-    label: "Talks & Workshops",
-    detail: "Delivered 400+ talks and hands-on workshops alongside 5 orchestrated hackathons and 10 coding competitions focused on applied cloud, AI, and data.",
+    label: "Student workshops",
+    detail: "Delivered 150+ workshops on cloud, AI, and data during the Beta Student Ambassador role (Dec 2023 – Feb 2025).",
     accent: "gold",
     visual: "nodes"
-  }
-];
-
-export const FOUR_PERSPECTIVES = [
-  {
-    id: "business",
-    index: "01",
-    title: "Business Understanding",
-    subtitle: "Root-cause discovery before solution design",
-    accent: "gold",
-    statement: "Every enterprise engagement starts by unpacking operational bottlenecks, commercial stakes, and stakeholder incentives.",
-    practice: [
-      "Facilitating discovery sessions with cross-functional business stakeholders across Chemical, Mining, Energy, and Manufacturing.",
-      "Translating ambiguous business pain into structured functional requirements, process flows, and sign-off blueprints."
-    ],
-    connectsTo: ["Data Intelligence", "Product Thinking"]
-  },
-  {
-    id: "data",
-    index: "02",
-    title: "Data Intelligence",
-    subtitle: "Governance, SAP mapping & decision modeling",
-    accent: "aqua",
-    statement: "Enterprise software fails when underlying master data is fragmented. Clean, governed, traceable data creates trust.",
-    practice: [
-      "Designing Master Data Management (MDM) architectures on Prospecta MDO with SAP field mapping and delta synchronization.",
-      "Writing DAXE transformation logic, validation rules, SQL queries, and executive BI KPI models in Power BI and Excel."
-    ],
-    connectsTo: ["Business Understanding", "Technology Execution"]
-  },
-  {
-    id: "product",
-    index: "03",
-    title: "Product Thinking",
-    subtitle: "Adoption-first workflows & lifecycle clarity",
-    accent: "violet",
-    statement: "A technically sound solution still misses the mark if business teams avoid using it. Workflow ergonomics drive adoption.",
-    practice: [
-      "Structuring approval hierarchies, exception handling, and intuitive UI workflows that match real operational cadence.",
-      "Partnering on product and solution refinements informed by user acceptance testing (UAT) and field feedback."
-    ],
-    connectsTo: ["Business Understanding", "Technology Execution"]
-  },
-  {
-    id: "technology",
-    index: "04",
-    title: "Technology Execution",
-    subtitle: "From applied ML & cloud to enterprise delivery",
-    accent: "coral",
-    statement: "Hands-on engineering depth enables pragmatic architecture trade-offs and credible collaboration with engineering teams.",
-    practice: [
-      "Building and deploying full-stack analytics tools, NLP classifiers, and real-time OpenCV/CNN vision pipelines in Python.",
-      "Shipping cloud-hosted products, version-controlled pipelines, and rigorous UAT validation from blueprint to production."
-    ],
-    connectsTo: ["Data Intelligence", "Product Thinking"]
   }
 ];
 
@@ -259,7 +204,7 @@ export const EXPERIENCES = [
       "Built and evaluated supervised machine-learning classification models and interactive visual summaries."
     ],
     tags: ["Data Preprocessing", "EDA", "Scikit-Learn", "Visualization"],
-    credentialUrl: "https://www.linkedin.com/in/adityasrivastav1/details/experience/edit/forms/2324181248/"
+    profileUrl: "https://himalayas.app/@adityasrivastav2"
   }
 ];
 
@@ -274,7 +219,10 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Leading discovery, blueprinting, and client alignment across global enterprise rollouts.",
     application: "Bridges executive expectations with functional reality across Chemical, Mining, Energy, and Manufacturing implementations at Prospecta Software.",
     skills: ["Requirements Gathering", "Client Workshops", "Solution Blueprinting", "Stakeholder Alignment", "UAT Leadership", "Junior Mentoring"],
-    relatedWork: ["SAP Ariba Adoption Intelligence & Procurement Transformation", "Prospecta Software — Solution Consultant"]
+    relatedWork: [
+      { label: "SAP Ariba Adoption Intelligence & Procurement Transformation", href: "./projects/sap-ariba/" },
+      { label: "Prospecta Software — Solution Consultant", href: "./experience/#prospecta-sc" }
+    ]
   },
   {
     id: "sap-mdm",
@@ -286,7 +234,10 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Designing governed master data models, SAP field mappings, and automated quality logic.",
     application: "Architects clean, compliant data flows on Prospecta MDO using DAXE rules, delta synchronization, and ERP field alignment.",
     skills: ["Prospecta MDO", "SAP Field Mapping", "SAP Ariba", "Master Data Governance", "DAXE Rule Logic", "Delta Sync & Migration"],
-    relatedWork: ["SAP Ariba Adoption Intelligence & Procurement Transformation", "Prospecta Software — Associate & Solution Consultant"]
+    relatedWork: [
+      { label: "SAP Ariba Adoption Intelligence & Procurement Transformation", href: "./projects/sap-ariba/" },
+      { label: "Prospecta Software — Associate & Solution Consultant", href: "./experience/#prospecta-ac" }
+    ]
   },
   {
     id: "business-analysis",
@@ -298,7 +249,10 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Converting complex operational ambiguity into testable functional specs and KPI frameworks.",
     application: "Deconstructs procurement, inventory, and venture evaluation problems into measurable decision criteria and process maps.",
     skills: ["Business Process Mapping", "Functional Specifications", "KPI Modeling", "Gap & Exception Analysis", "Financial Forecasting", "Test Case Design"],
-    relatedWork: ["HP — CVC & Business Analytics Intern", "SAP Ariba Adoption Intelligence & Procurement Transformation"]
+    relatedWork: [
+      { label: "HP — CVC & Business Analytics Intern", href: "./experience/#hp" },
+      { label: "SAP Ariba Adoption Intelligence & Procurement Transformation", href: "./projects/sap-ariba/" }
+    ]
   },
   {
     id: "product",
@@ -310,7 +264,10 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Sitting at the center: shaping workflows that balance system elegance with business-user adoption.",
     application: "Connects user pain points, analytics instrumentation, and engineering constraints into intuitive enterprise & web products.",
     skills: ["Product Strategy", "Workflow Ergonomics", "User Acceptance Testing", "Adoption Tracking", "Roadmapping", "Prototype Scoping"],
-    relatedWork: ["Multilingual Chatbot Ticket Booking System", "Headstarter AI — Software Engineer Fellow"]
+    relatedWork: [
+      { label: "Multilingual Chatbot Ticket Booking System", href: "./projects/#multilingual-chatbot-ticket-booking-system" },
+      { label: "Headstarter AI — Software Engineer Fellow", href: "./experience/#headstarter" }
+    ]
   },
   {
     id: "data-analytics",
@@ -322,7 +279,11 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Turning fragmented transactional records into executive-grade decision intelligence.",
     application: "Builds interactive Power BI and Power Query models with exception monitoring, cohort comparisons, and DAX calculations.",
     skills: ["Advanced SQL", "Power BI & DAX", "MS Excel & Power Query", "Data Modeling", "Pandas & NumPy", "Executive Reporting"],
-    relatedWork: ["Ecommerce Sales Dashboard", "Cricket Best 11 Analysis Dashboard", "SAP Ariba Adoption Intelligence & Procurement Transformation"]
+    relatedWork: [
+      { label: "Ecommerce Sales Dashboard", href: "./projects/#ecommerce-sales-dashboard" },
+      { label: "Cricket Best 11 Analysis Dashboard", href: "./projects/#cricket-best-11-analysis-dashboard" },
+      { label: "SAP Ariba Adoption Intelligence & Procurement Transformation", href: "./projects/sap-ariba/" }
+    ]
   },
   {
     id: "ai-automation",
@@ -334,7 +295,11 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Applying computer vision, NLP, and intelligent automation where deterministic rules stop.",
     application: "Delivers practical CV safety alerts, sentiment classifiers, and conversational AI workflows backed by cross-validated pipelines.",
     skills: ["Python ML Stack", "Computer Vision (OpenCV / CNN)", "NLP & Sentiment Analysis", "TensorFlow & Scikit-Learn", "AWS AI Engineering", "Speech & Chatbot Flows"],
-    relatedWork: ["PoseGuard", "Amazon Product Reviews Sentiment Analyzer", "Mental Health Sentiment Analysis"]
+    relatedWork: [
+      { label: "PoseGuard", href: "./projects/#poseguard" },
+      { label: "Amazon Product Reviews Sentiment Analyzer", href: "./projects/#amazon-product-reviews-sentiment-analyzer" },
+      { label: "Mental Health Sentiment Analysis", href: "./projects/#mental-health-sentiment-analysis" }
+    ]
   },
   {
     id: "technical",
@@ -346,7 +311,11 @@ export const ECOSYSTEM_DOMAINS = [
     headline: "Hands-on full-stack, relational database, and cloud delivery from prototype to production.",
     application: "Bridges architectural specs and running software across Python/Flask, JavaScript/WebGL, MySQL/PostgreSQL, AWS, and Git.",
     skills: ["Python & Flask", "JavaScript & Three.js", "MySQL & PostgreSQL", "Java & OOP", "AWS / Azure Cloud", "Git & Deployment"],
-    relatedWork: ["Multilingual Chatbot Ticket Booking System", "Hospital Management System", "Rubik Cube"]
+    relatedWork: [
+      { label: "Multilingual Chatbot Ticket Booking System", href: "./projects/#multilingual-chatbot-ticket-booking-system" },
+      { label: "Hospital Management System", href: "./projects/#hospital-management-system" },
+      { label: "Rubik Cube", href: "./projects/#rubik-cube" }
+    ]
   }
 ];
 
@@ -380,7 +349,8 @@ export const COMMUNITY_ROLES = [
       "Explored and shared practical AI engineering architectures across AWS cloud ecosystems.",
       "Connected cloud-backed AI patterns directly into applied builds, workshops, and community mentoring."
     ],
-    link: "https://www.linkedin.com/in/adityasrivastav1/details/experience/edit/forms/2597823242/"
+    link: "https://dev.to/adityasrivastavds",
+    linkLabel: "Read my AWS Community Builders articles"
   },
   {
     id: "microsoft",

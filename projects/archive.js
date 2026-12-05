@@ -82,7 +82,7 @@ async function initArchive() {
       const imgPng = `../assets/images/projects/${project.image}.png`;
 
       return `
-        <article class="case-exhibit ${spanClass}" data-reveal>
+        <article id="${project.id}" class="case-exhibit ${spanClass}" data-reveal>
           <div class="case-exhibit__media">
             <span class="case-exhibit__type-badge">${project.role || project.category}</span>
             <picture>
@@ -128,8 +128,10 @@ async function initArchive() {
                 ${(project.stack || []).map((t) => `<span class="tag-pill">${t}</span>`).join("")}
               </div>
               <div class="case-links">
+                ${project.links?.study ? `<a class="case-link case-link--live" href="./${project.links.study}">Read the case study →</a>` : ""}
+                ${project.links?.evaluation ? `<a class="case-link" href="${project.links.evaluation}">Validation notebook ↗</a>` : ""}
                 ${project.links?.view ? `<a class="case-link case-link--live" href="${project.links.view}" target="_blank" rel="noopener">Live Demo ${ICONS.external}</a>` : ""}
-                ${project.links?.code ? `<a class="case-link" href="${project.links.code}" target="_blank" rel="noopener">${ICONS.github} Source Code</a>` : ""}
+                ${project.links?.code ? `<a class="case-link" href="${project.links.workbook || project.links.code}" target="_blank" rel="noopener">${ICONS.github} ${project.links.workbook ? "Explore the workbook" : "Source Code"}</a>` : ""}
               </div>
             </footer>
           </div>
@@ -169,6 +171,7 @@ async function initArchive() {
   });
 
   render();
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 document.addEventListener("DOMContentLoaded", initArchive);

@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode === "all" || mode === "work") {
       EXPERIENCES.forEach((exp, idx) => {
         rows.push(`
-          <article class="exp-card ${idx < 2 ? "exp-card--featured" : ""}" data-reveal>
+          <article id="${exp.id}" class="exp-card ${idx < 2 ? "exp-card--featured" : ""}" data-reveal>
             <div class="exp-card__head">
               <div>
                 <div class="exp-card__company">
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </ul>
             <div class="exp-card__footer">
               <div class="tag-row">${exp.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}</div>
-              ${exp.credentialUrl ? `<a class="case-link" href="${exp.credentialUrl}" target="_blank" rel="noopener">Verified Credential ${extIcon}</a>` : ""}
+              ${exp.profileUrl ? `<a class="case-link" href="${exp.profileUrl}" target="_blank" rel="noopener">View public work history ${extIcon}</a>` : ""}
             </div>
           </article>
         `);
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode === "all" || mode === "community") {
       COMMUNITY_ROLES.forEach((c) => {
         rows.push(`
-          <article class="exp-card" data-reveal>
+          <article id="${c.id}" class="exp-card" data-reveal>
             <div class="exp-card__head">
               <div>
                 <div class="exp-card__company">
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <ul class="exp-card__points">
               ${c.points.map((pt) => `<li>${pt}</li>`).join("")}
             </ul>
-            ${c.link ? `<div class="exp-card__footer"><span></span><a class="case-link" href="${c.link}" target="_blank" rel="noopener">View Credential ${extIcon}</a></div>` : ""}
+            ${c.link ? `<div class="exp-card__footer"><span></span><a class="case-link" href="${c.link}" target="_blank" rel="noopener">${c.linkLabel} ${extIcon}</a></div>` : ""}
           </article>
         `);
       });
@@ -115,4 +115,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderTimeline("all");
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });

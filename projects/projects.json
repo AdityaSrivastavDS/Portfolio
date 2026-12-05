@@ -7,7 +7,7 @@
     "desc": "An interactive enterprise analytics solution that evaluates SAP Ariba solution adoption, tracks KPI performance, identifies business-unit and regional gaps, and supports data-driven procurement decisions through executive-level reporting.",
     "problem": "Organisations often lack a unified view of SAP Ariba adoption and KPI performance across business units, making it difficult to identify gaps and monitor transformation progress.",
     "approach": "Analysed SAP Ariba KPI master data, developed a structured data model, created supporting simulated performance data, and built an interactive Excel dashboard with executive reporting, KPI analysis, solution adoption tracking, and exception management.",
-    "impact": "Demonstrates how enterprise KPI data can be transformed into actionable business insights through structured analytics, performance monitoring, and consulting-driven recommendations.",
+    "impact": "In the simulated year, Supplier Risk reached 51.7% of target and Sourcing reached 103.1%. The workbook narrows the first investigation to five risk KPIs.",
     "stack": [
       "Microsoft Excel",
       "Power Query",
@@ -24,9 +24,12 @@
     ],
     "links": {
       "view": "",
-      "code": "https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard"
+      "code": "https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard",
+      "study": "sap-ariba/",
+      "workbook": "https://github.com/AdityaSrivastavDS/SAP-Ariba-Intelligence-Dashboard/blob/main/SAP_Ariba_Adoption_Intelligence_Dashboard.xlsx"
     },
-    "contribution": "Designed the structured Power Query data model, KPI master framework, simulated dataset logic, and multi-tab executive dashboard."
+    "contribution": "Designed the structured Power Query data model, KPI master framework, simulated dataset logic, and multi-tab executive dashboard.",
+    "id": "sap-ariba-adoption-intelligence-procurement-transformation"
   },
   {
     "name": "PoseGuard",
@@ -36,7 +39,7 @@
     "desc": "Real-time driver monitoring system that detects distracted or unsafe driver postures.",
     "problem": "Manual review of driver behavior is too slow and inconsistent for real-time safety monitoring.",
     "approach": "Developed a computer vision pipeline using Python, OpenCV, and CNNs to detect unsafe postures.",
-    "impact": "Logged 80+ distraction events during testing, demonstrating a practical alert-ready monitoring system.",
+    "impact": "The saved validation run correctly classified 27 of 40 labeled images across eight postures (67.5%). One posture was recognized in only one of five images. The 80+ logged events describe a separate application test.",
     "stack": [
       "Python",
       "OpenCV",
@@ -52,9 +55,11 @@
     ],
     "links": {
       "view": "",
-      "code": "https://github.com/AdityaSrivastavDS/PoseGuard"
+      "code": "https://github.com/AdityaSrivastavDS/PoseGuard",
+      "evaluation": "https://github.com/AdityaSrivastavDS/PoseGuard/blob/main/model/CNN_Model.ipynb"
     },
-    "contribution": "Engineered the real-time OpenCV + CNN posture-detection pipeline, alert trigger logic, and safety event logging."
+    "contribution": "Engineered the real-time OpenCV + CNN posture-detection pipeline, alert trigger logic, and safety event logging.",
+    "id": "poseguard"
   },
   {
     "name": "Amazon Product Reviews Sentiment Analyzer",
@@ -64,7 +69,7 @@
     "desc": "Sentiment analysis tool to classify reviews as positive, negative, or neutral, and provide a visual representation of the sentiment distribution.",
     "problem": "Product teams waste hours manually reading customer reviews to understand overall product sentiment.",
     "approach": "Built a Flask web app integrating an NLP workflow to automatically classify reviews and visualize sentiment distribution.",
-    "impact": "Shipped a live tool that transforms unstructured feedback into immediate, data-driven decision support.",
+    "impact": "Illustrative review set: “Setup was easy,” “The battery died by lunch,” and “I have to recharge twice daily.” Two mention battery life. A product manager could inspect battery complaints by model before changing the setup experience.",
     "stack": [
       "Python",
       "NLP",
@@ -83,7 +88,8 @@
       "view": "https://amazon-review-sentiment-analyzer-web-app.onrender.com/",
       "code": "https://github.com/AdityaSrivastavDS/Amazon-Sentiment-Analysis-Review-Web-App"
     },
-    "contribution": "Built and deployed the Flask web service integrating NLP text preprocessing, sentiment classification, and distribution visuals."
+    "contribution": "Built and deployed the Flask web service integrating NLP text preprocessing, sentiment classification, and distribution visuals.",
+    "id": "amazon-product-reviews-sentiment-analyzer"
   },
   {
     "name": "Ecommerce Sales Dashboard",
@@ -103,7 +109,6 @@
     ],
     "image": "dashboard",
     "focus": [
-      "featured",
       "data",
       "product"
     ],
@@ -111,7 +116,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Madhav-Ecommerce-Sales-Dashboard"
     },
-    "contribution": "Modeled sales and customer retention tables and designed interactive Power BI KPI views for executive diagnostics."
+    "contribution": "Modeled sales and customer retention tables and designed interactive Power BI KPI views for executive diagnostics.",
+    "id": "ecommerce-sales-dashboard"
   },
   {
     "name": "Mental Health Sentiment Analysis",
@@ -131,7 +137,6 @@
     ],
     "image": "mental",
     "focus": [
-      "featured",
       "ml",
       "data"
     ],
@@ -139,7 +144,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Mental-Health-Sentiment-Analysis"
     },
-    "contribution": "Cleaned sensitive text corpora, engineered NLP features, and trained Scikit-learn classification models."
+    "contribution": "Cleaned sensitive text corpora, engineered NLP features, and trained Scikit-learn classification models.",
+    "id": "mental-health-sentiment-analysis"
   },
   {
     "name": "Multilingual Chatbot Ticket Booking System",
@@ -159,7 +165,6 @@
     ],
     "image": "homepage",
     "focus": [
-      "featured",
       "product",
       "ml"
     ],
@@ -167,7 +172,8 @@
       "view": "https://museumhub.onrender.com/",
       "code": "https://github.com/AdityaSrivastavDS/Multilingual-Chatbot-Ticket-Booking-System"
     },
-    "contribution": "Architected multilingual booking flows, conversational chatbot interface, and Three.js 3D exhibit viewer."
+    "contribution": "Architected multilingual booking flows, conversational chatbot interface, and Three.js 3D exhibit viewer.",
+    "id": "multilingual-chatbot-ticket-booking-system"
   },
   {
     "name": "Cricket Best 11 Analysis Dashboard",
@@ -187,7 +193,6 @@
     ],
     "image": "cric",
     "focus": [
-      "featured",
       "data",
       "product"
     ],
@@ -195,7 +200,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Cricket-Best-11-Analysis-Dashboard"
     },
-    "contribution": "Constructed player performance metrics, role-based filters, and DAX calculations in Power BI."
+    "contribution": "Constructed player performance metrics, role-based filters, and DAX calculations in Power BI.",
+    "id": "cricket-best-11-analysis-dashboard"
   },
   {
     "name": "AI Voice Assistant",
@@ -222,7 +228,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/AI-Voice-Assistant"
     },
-    "contribution": "Integrated speech-to-text command parsing with intelligent AI response generation in Python."
+    "contribution": "Integrated speech-to-text command parsing with intelligent AI response generation in Python.",
+    "id": "ai-voice-assistant"
   },
   {
     "name": "Ball Tracker",
@@ -248,7 +255,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/SecqurAIse-Technologies-Project"
     },
-    "contribution": "Implemented color-based computer vision tracking, quadrant entry detection, and annotated video output."
+    "contribution": "Implemented color-based computer vision tracking, quadrant entry detection, and annotated video output.",
+    "id": "ball-tracker"
   },
   {
     "name": "AI Augmented Design Feedback System",
@@ -274,7 +282,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/AI-Augmented-Design-Feedback-System"
     },
-    "contribution": "Designed the AI-assisted review feedback concept and Python prototyping architecture."
+    "contribution": "Designed the AI-assisted review feedback concept and Python prototyping architecture.",
+    "id": "ai-augmented-design-feedback-system"
   },
   {
     "name": "Python Complete Guide",
@@ -299,7 +308,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Python-Complete-Guide"
     },
-    "contribution": "Authored and structured topic-wise Python tutorials, runnable examples, and implementation references."
+    "contribution": "Authored and structured topic-wise Python tutorials, runnable examples, and implementation references.",
+    "id": "python-complete-guide"
   },
   {
     "name": "Data Science Complete Guide",
@@ -325,7 +335,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Data-Science-Guide"
     },
-    "contribution": "Curated structured learning workflows covering statistics, analytics, and applied ML examples."
+    "contribution": "Curated structured learning workflows covering statistics, analytics, and applied ML examples.",
+    "id": "data-science-complete-guide"
   },
   {
     "name": "Hospital Management System",
@@ -350,7 +361,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Hospital-Management-System"
     },
-    "contribution": "Designed the relational MySQL schema and Java OOP application workflows for hospital administration."
+    "contribution": "Designed the relational MySQL schema and Java OOP application workflows for hospital administration.",
+    "id": "hospital-management-system"
   },
   {
     "name": "Rubik Cube",
@@ -375,7 +387,8 @@
       "view": "https://rubikcubes.netlify.app/",
       "code": "https://github.com/AdityaSrivastavDS/Rubik-s-Cube"
     },
-    "contribution": "Implemented interactive 3x3x3 cube state mechanics, timer logic, and solving-statistics persistence."
+    "contribution": "Implemented interactive 3x3x3 cube state mechanics, timer logic, and solving-statistics persistence.",
+    "id": "rubik-cube"
   },
   {
     "name": "Stick Hero Game",
@@ -400,7 +413,8 @@
       "view": "https://stickherogames.netlify.app/",
       "code": "https://github.com/AdityaSrivastavDS/Stick-Hero-Game"
     },
-    "contribution": "Engineered HTML5 Canvas physics, collision detection, scoring loops, and responsive timing controls."
+    "contribution": "Engineered HTML5 Canvas physics, collision detection, scoring loops, and responsive timing controls.",
+    "id": "stick-hero-game"
   },
   {
     "name": "Java Complete Guide",
@@ -425,7 +439,8 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Java-Complete-Guide"
     },
-    "contribution": "Created structured OOP learning modules and progressively documented Java reference implementations."
+    "contribution": "Created structured OOP learning modules and progressively documented Java reference implementations.",
+    "id": "java-complete-guide"
   },
   {
     "name": "Neural Net ASM",
@@ -450,6 +465,7 @@
       "view": "",
       "code": "https://github.com/AdityaSrivastavDS/Neural-NET-ASM"
     },
-    "contribution": "Explored neural-network and kernel primitives through low-level Assembly architecture experiments."
+    "contribution": "Explored neural-network and kernel primitives through low-level Assembly architecture experiments.",
+    "id": "neural-net-asm"
   }
 ]

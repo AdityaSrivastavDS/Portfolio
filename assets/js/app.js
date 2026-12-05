@@ -5,7 +5,6 @@
 
 import {
   PROFILE,
-  FOUR_PERSPECTIVES,
   PROSPECTA_LIFECYCLE,
   EXPERIENCES,
   ECOSYSTEM_DOMAINS,
@@ -26,93 +25,6 @@ const ICONS = {
 };
 
 // Mobile drawer managed via shared motion.js module
-
-/* ---------------- 2. About: Four Perspectives Convergence ---------------- */
-function initAboutConvergence() {
-  const tabsWrap = qs("#perspective-tabs");
-  const panelWrap = qs("#perspective-panel");
-  if (!tabsWrap || !panelWrap) return;
-
-  let activeIndex = 0;
-
-  const renderPanel = (idx) => {
-    const p = FOUR_PERSPECTIVES[idx];
-    qsa(".perspective-tab", tabsWrap).forEach((tab, i) => {
-      const selected = i === idx;
-      tab.classList.toggle("is-active", selected);
-      tab.setAttribute("aria-selected", String(selected));
-    });
-
-    const accents = {
-      gold: "#E6C77B",
-      aqua: "#75DDD5",
-      violet: "#9672FF",
-      coral: "#FF805D"
-    };
-
-    panelWrap.innerHTML = `
-      <div>
-        <span class="perspective-panel__eyebrow">${p.index} · ${p.subtitle}</span>
-        <h3 class="perspective-panel__title">${p.title}</h3>
-        <p class="perspective-panel__statement">${p.statement}</p>
-        <ul class="perspective-panel__list">
-          ${p.practice.map((item) => `<li>${item}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="convergence-diagram" aria-label="Interconnected perspective model">
-        <svg viewBox="0 0 280 220" role="img" aria-label="${p.title} connected to ${p.connectsTo.join(" and ")}">
-          <defs>
-            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="${accents[p.accent]}" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="${accents[p.accent]}" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="140" cy="110" r="88" fill="url(#coreGlow)"/>
-          <line x1="140" y1="36" x2="225" y2="110" stroke="rgba(245,243,237,0.22)" stroke-width="1.4"/>
-          <line x1="225" y1="110" x2="140" y2="184" stroke="rgba(245,243,237,0.22)" stroke-width="1.4"/>
-          <line x1="140" y1="184" x2="55" y2="110" stroke="rgba(245,243,237,0.22)" stroke-width="1.4"/>
-          <line x1="55" y1="110" x2="140" y2="36" stroke="rgba(245,243,237,0.22)" stroke-width="1.4"/>
-          <line x1="140" y1="36" x2="140" y2="184" stroke="rgba(245,243,237,0.12)" stroke-dasharray="3 4"/>
-          <line x1="55" y1="110" x2="225" y2="110" stroke="rgba(245,243,237,0.12)" stroke-dasharray="3 4"/>
-
-          <circle cx="140" cy="110" r="22" fill="#171923" stroke="${accents[p.accent]}" stroke-width="2"/>
-          <text x="140" y="114" text-anchor="middle" fill="#F5F3ED" font-size="10" font-family="monospace" font-weight="700">CORE</text>
-
-          ${[
-            { label: "BUSINESS", x: 140, y: 36, match: "business", col: "#E6C77B" },
-            { label: "DATA", x: 225, y: 110, match: "data", col: "#75DDD5" },
-            { label: "PRODUCT", x: 140, y: 184, match: "product", col: "#9672FF" },
-            { label: "TECH", x: 55, y: 110, match: "technology", col: "#FF805D" }
-          ].map((node) => {
-            const active = node.match === p.id;
-            return `
-              <g>
-                <circle cx="${node.x}" cy="${node.y}" r="${active ? 16 : 10}" fill="${active ? node.col : "#171923"}" stroke="${node.col}" stroke-width="2"/>
-                <text x="${node.x}" y="${node.y + (node.y < 100 ? -20 : node.y > 140 ? 28 : 24)}" text-anchor="middle" fill="${active ? "#F5F3ED" : "#A5A9B8"}" font-size="9.5" font-family="monospace" font-weight="${active ? "700" : "500"}">${node.label}</text>
-              </g>
-            `;
-          }).join("")}
-        </svg>
-      </div>
-    `;
-  };
-
-  tabsWrap.innerHTML = FOUR_PERSPECTIVES.map((p, idx) => `
-    <button class="perspective-tab ${idx === 0 ? "is-active" : ""}" type="button" role="tab" aria-selected="${idx === 0}" data-idx="${idx}">
-      <span class="perspective-tab__num">${p.index}</span>
-      <span class="perspective-tab__label">${p.title}</span>
-    </button>
-  `).join("");
-
-  tabsWrap.addEventListener("click", (e) => {
-    const btn = e.target.closest(".perspective-tab");
-    if (!btn) return;
-    activeIndex = Number(btn.dataset.idx);
-    renderPanel(activeIndex);
-  });
-
-  renderPanel(0);
-}
 
 /* ---------------- 3. Experience: Prospecta Lifecycle & Timeline ---------------- */
 function initExperienceSection() {
@@ -156,7 +68,7 @@ function initExperienceSection() {
       <div class="timeline-rail" aria-hidden="true">
         <div class="timeline-rail__fill" id="timeline-rail-fill"></div>
       </div>
-      ${EXPERIENCES.map((exp, idx) => `
+      ${EXPERIENCES.slice(0, 2).map((exp, idx) => `
         <article class="exp-card ${idx < 2 ? "exp-card--featured" : ""}" data-reveal>
           <div class="exp-card__head">
             <div>
@@ -179,7 +91,7 @@ function initExperienceSection() {
             <div class="tag-row">
               ${exp.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}
             </div>
-            ${exp.credentialUrl ? `<a class="case-link" href="${exp.credentialUrl}" target="_blank" rel="noopener">Verified Credential ${ICONS.external}</a>` : ""}
+            ${exp.profileUrl ? `<a class="case-link" href="${exp.profileUrl}" target="_blank" rel="noopener">View public work history ${ICONS.external}</a>` : ""}
           </div>
         </article>
       `).join("")}
@@ -206,7 +118,7 @@ function getProjectContribution(project) {
 function getSignalBadge(project) {
   const map = {
     "SAP Ariba Adoption Intelligence & Procurement Transformation": "48 KPIs · 8,640 Simulated Records",
-    "PoseGuard": "80+ Safety Events Logged",
+    "PoseGuard": "27 / 40 validation images correct",
     "Amazon Product Reviews Sentiment Analyzer": "Live Production App",
     "Ecommerce Sales Dashboard": "Executive Power BI Model",
     "Mental Health Sentiment Analysis": "Responsible NLP Pipeline",
@@ -217,9 +129,8 @@ function getSignalBadge(project) {
 }
 
 async function initWorkExhibition() {
-  const filtersWrap = qs("#work-filters");
   const gridWrap = qs("#work-exhibition");
-  if (!filtersWrap || !gridWrap) return;
+  if (!gridWrap) return;
 
   let projects = [];
   try {
@@ -230,22 +141,6 @@ async function initWorkExhibition() {
     console.warn("Using fallback project summary:", err);
     return;
   }
-
-  const filterDefs = [
-    { label: "Featured", value: "featured" },
-    { label: "Enterprise & BI", value: "data" },
-    { label: "AI & ML", value: "ml" },
-    { label: "Product Builds", value: "product" }
-  ];
-
-  const getCount = (val) => projects.filter((p) => Array.isArray(p.focus) && p.focus.includes(val)).length;
-
-  filtersWrap.innerHTML = filterDefs.map((f, idx) => `
-    <button class="filter-pill ${idx === 0 ? "is-active" : ""}" type="button" data-filter="${f.value}" aria-pressed="${idx === 0}">
-      <span>${f.label}</span>
-      <span class="filter-pill__count">${getCount(f.value)}</span>
-    </button>
-  `).join("");
 
   let activeTelemetryTab = "exec";
 
@@ -274,8 +169,8 @@ async function initWorkExhibition() {
     `;
   };
 
-  const renderExhibition = (filterVal = "featured") => {
-    const selected = projects.filter((p) => Array.isArray(p.focus) && p.focus.includes(filterVal)).slice(0, 7);
+  const renderExhibition = () => {
+    const selected = projects.filter((p) => p.focus.includes("featured"));
 
     gridWrap.innerHTML = selected.map((project, idx) => {
       const isFlagship = idx === 0 && project.image === "executive";
@@ -334,8 +229,10 @@ async function initWorkExhibition() {
                 ${(project.stack || []).slice(0, 5).map((tag) => `<span class="tag-pill">${tag}</span>`).join("")}
               </div>
               <div class="case-links">
+                ${project.links?.study ? `<a class="case-link case-link--live" href="./projects/${project.links.study}">Read the case study →</a>` : ""}
+                ${project.links?.evaluation ? `<a class="case-link" href="${project.links.evaluation}">Validation notebook ↗</a>` : ""}
                 ${project.links?.view ? `<a class="case-link case-link--live" href="${project.links.view}" target="_blank" rel="noopener">Live Demo ${ICONS.external}</a>` : ""}
-                ${project.links?.code ? `<a class="case-link" href="${project.links.code}" target="_blank" rel="noopener">${ICONS.github} Source Code</a>` : ""}
+                ${project.links?.code ? `<a class="case-link" href="${project.links.workbook || project.links.code}" target="_blank" rel="noopener">${ICONS.github} ${project.links.workbook ? "Explore the workbook" : "Source Code"}</a>` : ""}
               </div>
             </footer>
           </div>
@@ -345,17 +242,6 @@ async function initWorkExhibition() {
 
     observeNewReveals(gridWrap);
   };
-
-  filtersWrap.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-pill");
-    if (!btn) return;
-    qsa(".filter-pill", filtersWrap).forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle("is-active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
-    renderExhibition(btn.dataset.filter);
-  });
 
   gridWrap.addEventListener("click", (e) => {
     const telBtn = e.target.closest("[data-telemetry-tab]");
@@ -378,7 +264,7 @@ async function initWorkExhibition() {
     }
   });
 
-  renderExhibition("featured");
+  renderExhibition();
 }
 
 /* ---------------- 5. Expertise: Interactive Intelligence Ecosystem ---------------- */
@@ -486,7 +372,7 @@ function initIntelligenceEcosystem() {
       <div>
         <span class="inspector-section-label">Applied In Verified Work</span>
         <div class="inspector-links">
-          ${d.relatedWork.map((w) => `<a class="related-link-tag" href="#work">${w}</a>`).join("")}
+          ${d.relatedWork.map((w) => `<a class="related-link-tag" href="${w.href}">${w.label}</a>`).join("")}
         </div>
       </div>
     `;
@@ -570,7 +456,7 @@ function initCredentialsSection() {
       <h3 class="community-card__role">${item.role}</h3>
       <span class="community-card__highlight">${item.highlight}</span>
       <p class="community-card__summary">${item.summary}</p>
-      ${item.link ? `<a class="community-card__link" href="${item.link}" target="_blank" rel="noopener">View LinkedIn Credential ${ICONS.external}</a>` : ""}
+      ${item.link ? `<a class="community-card__link" href="${item.link}" target="_blank" rel="noopener">${item.linkLabel} ${ICONS.external}</a>` : ""}
     </article>
   `).join("");
   observeNewReveals(communityWrap);
@@ -639,7 +525,6 @@ function initContact() {
 document.addEventListener("DOMContentLoaded", () => {
   initMobileDrawer();
   initHeroIntelligenceCore();
-  initAboutConvergence();
   initExperienceSection();
   initWorkExhibition();
   initIntelligenceEcosystem();
