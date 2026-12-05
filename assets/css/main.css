@@ -2031,6 +2031,10 @@
   box-shadow: var(--shadow-light-soft);
 }
 
+.edu-card + .edu-card {
+  margin-top: 2.4rem;
+}
+
 .edu-card__media {
   position: relative;
   aspect-ratio: 16 / 9;
