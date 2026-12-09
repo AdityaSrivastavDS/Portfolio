@@ -1684,6 +1684,94 @@
   color: var(--ink-dark-muted);
 }
 
+/* Compact homepage previews, independent of the project archive. */
+#work-exhibition {
+  gap: 1.6rem;
+}
+
+#work-exhibition .case-exhibit__media {
+  min-height: 0;
+  min-width: 0;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.6rem;
+}
+
+#work-exhibition .case-exhibit__media img {
+  max-height: 29rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+#work-exhibition .case-exhibit__body {
+  min-width: 0;
+  gap: 1rem;
+  padding: clamp(1.6rem, 2vw, 2.4rem);
+}
+
+#work-exhibition .case-exhibit__title {
+  font-size: clamp(2rem, 2vw, 2.5rem);
+  line-height: 1.15;
+}
+
+#work-exhibition .case-breakdown {
+  padding: 1.2rem;
+  gap: .7rem;
+}
+
+#work-exhibition .case-exhibit__footer {
+  padding-top: 1rem;
+  gap: .8rem;
+}
+
+.workbook-details summary {
+  cursor: pointer;
+  color: var(--accent-aqua);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.workbook-details .telemetry-tab-group {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 821px) {
+  #work-exhibition .case-exhibit {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  #work-exhibition .case-breakdown__row:not([hidden]) {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: .8rem;
+  }
+}
+
+@media (max-width: 820px) {
+  #work-exhibition .case-exhibit__media {
+    padding: 1.2rem;
+    gap: .7rem;
+  }
+
+  #work-exhibition .case-exhibit__media img {
+    max-height: 20rem;
+  }
+
+  #work-exhibition .case-breakdown__row :is(strong, p) {
+    display: inline;
+  }
+
+  #work-exhibition .case-breakdown__row strong {
+    margin-right: .6rem;
+  }
+}
+
+@media (max-width: 1250px) {
+  .workbook-details .telemetry-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Case Structured Breakdown */
 .case-breakdown {
   display: grid;

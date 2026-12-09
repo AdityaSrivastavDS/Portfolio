@@ -32,10 +32,10 @@ export const IMPACT_METRICS = [
   },
   {
     id: "global-verticals",
-    value: 4,
+    value: 8,
     suffix: " profiled sectors",
     label: "Global Enterprise Verticals",
-    detail: "Leading discovery, SAP field mapping, MDO workflows, and UAT across Chemical, Mining, Energy, and Manufacturing clients.",
+    detail: "Leading discovery, SAP field mapping, MDO workflows, and UAT for clients in Chemical, Mining, Energy, Manufacturing, Medical, Media, Consulting, and Software.",
     accent: "aqua",
     visual: "pipeline"
   },

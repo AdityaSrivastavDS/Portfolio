@@ -7,34 +7,34 @@
   color-scheme: dark light;
 
   /* Core Brand Environments */
-  --bg-obsidian: #0C0D12;
-  --bg-obsidian-soft: #12141C;
-  --bg-charcoal: #171923;
-  --bg-charcoal-elevated: #1E2130;
-  --bg-ivory: #F5F3ED;
-  --bg-ivory-soft: #ECE8DD;
+  --bg-obsidian: #391125;
+  --bg-obsidian-soft: #501d36;
+  --bg-charcoal: #4a1730;
+  --bg-charcoal-elevated: #58243e;
+  --bg-ivory: #fff8fa;
+  --bg-ivory-soft: #fde3ec;
   --bg-ivory-card: #FFFFFF;
 
   /* Typography Ink Polarity */
-  --ink-dark-primary: #F5F3ED;
-  --ink-dark-secondary: #B7BCCB;
-  --ink-dark-muted: #7F8599;
+  --ink-dark-primary: #fff8fa;
+  --ink-dark-secondary: #f7dbe6;
+  --ink-dark-muted: #e3b4c7;
 
-  --ink-light-primary: #101219;
-  --ink-light-secondary: #3D4254;
+  --ink-light-primary: #391125;
+  --ink-light-secondary: #60394a;
   --ink-light-muted: #61677B;
 
   /* Semantic Signal Accents (Dark Context) */
-  --accent-violet: #9672FF;
-  --accent-coral: #FF805D;
-  --accent-aqua: #75DDD5;
-  --accent-gold: #E6C77B;
+  --accent-violet: #ffa1c4;
+  --accent-coral: #ff8fb5;
+  --accent-aqua: #ffb6d0;
+  --accent-gold: #ffd6e5;
 
   /* High-Contrast Semantic Accents (Light Ivory Context — WCAG AA+) */
-  --accent-violet-deep: #5B38CC;
-  --accent-coral-deep: #C44522;
-  --accent-aqua-deep: #0F766E;
-  --accent-gold-deep: #8D6A1B;
+  --accent-violet-deep: #a51852;
+  --accent-coral-deep: #aa164c;
+  --accent-aqua-deep: #90204a;
+  --accent-gold-deep: #832147;
 
   /* Borders & Surfaces */
   --border-dark: rgba(245, 243, 237, 0.11);
@@ -167,7 +167,7 @@ blockquote {
 }
 
 ::selection {
-  background: rgba(150, 114, 255, 0.32);
+  background: rgba(235, 75, 138, 0.32);
   color: #FFFFFF;
 }
 

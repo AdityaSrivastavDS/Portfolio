@@ -11,7 +11,6 @@ import {
   COMMUNITY_ROLES,
   FLAGSHIP_TELEMETRY
 } from "./data.js";
-import { initHeroIntelligenceCore } from "./hero-core-3d.js";
 import { initMotionEngine, initMobileDrawer, observeNewReveals } from "./motion.js";
 
 const qs = (sel, scope = document) => scope.querySelector(sel);
@@ -101,32 +100,23 @@ function initExperienceSection() {
 }
 
 /* ---------------- 4. Work: Case Studies Exhibition ---------------- */
-function getProjectContribution(project) {
-  if (project.contribution) return project.contribution;
-  const roleMap = {
-    "Excel Dashboard": "Designed the structured Power Query data model, KPI hierarchy, and executive reporting tabs.",
-    "ML / Computer Vision": "Engineered the OpenCV & CNN posture-detection pipeline, alert logging, and evaluation workflow.",
-    "NLP / Product Analytics": "Built and deployed the Flask web service integrating sentiment classification and opinion charts.",
-    "BI Dashboard": "Modeled sales & customer behavior tables and architected interactive Power BI executive views.",
-    "NLP / Responsible AI": "Preprocessed sensitive text inputs, engineered NLP features, and validated Scikit-learn classifiers.",
-    "AI Product Prototype": "Architected multilingual UX flows, conversational chatbot integration, and Three.js 3D exhibit viewer.",
-    "Sports Analytics / BI": "Constructed multi-role player evaluation metrics and DAX comparison views in Power BI."
-  };
-  return roleMap[project.role] || `End-to-end architecture, implementation, and verification across ${project.category}.`;
-}
-
-function getSignalBadge(project) {
-  const map = {
-    "SAP Ariba Adoption Intelligence & Procurement Transformation": "48 KPIs · 8,640 Simulated Records",
-    "PoseGuard": "27 / 40 validation images correct",
-    "Amazon Product Reviews Sentiment Analyzer": "Live Production App",
-    "Ecommerce Sales Dashboard": "Executive Power BI Model",
-    "Mental Health Sentiment Analysis": "Responsible NLP Pipeline",
-    "Multilingual Chatbot Ticket Booking System": "Live 3D & AI Web App",
-    "Cricket Best 11 Analysis Dashboard": "Multi-Role DAX Scoring"
-  };
-  return map[project.name] || project.role || project.category;
-}
+// Keep homepage copy short and independent of the full project archive.
+const featuredCards = {
+  "sap-ariba-adoption-intelligence-procurement-transformation": {
+    title: "SAP Ariba Adoption Dashboard",
+    signal: "48 KPIs · Simulated data",
+    problem: "Which procurement KPIs need attention first?",
+    contribution: "I built an Excel dashboard to compare adoption against targets.",
+    result: "Supplier Risk reached 51.7% of target, flagging five KPIs for review."
+  },
+  poseguard: {
+    title: "PoseGuard",
+    signal: "8 driving postures",
+    problem: "Can a camera detect distracted driving in real time?",
+    contribution: "I trained a posture classifier and built an OpenCV alert system.",
+    result: "The model classified 27 of 40 validation images correctly (67.5%)."
+  }
+};
 
 async function initWorkExhibition() {
   const gridWrap = qs("#work-exhibition");
@@ -149,7 +139,6 @@ async function initWorkExhibition() {
     return `
       <div class="flagship-telemetry" id="flagship-telemetry">
         <div class="telemetry-tabs">
-          <span style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent-gold);letter-spacing:0.08em;text-transform:uppercase;">Workbook Preview Diagnostics</span>
           <div class="telemetry-tab-group" role="tablist">
             ${FLAGSHIP_TELEMETRY.tabs.map((t) => `
               <button class="telemetry-tab ${t.id === activeTelemetryTab ? "is-active" : ""}" type="button" data-telemetry-tab="${t.id}" role="tab" aria-selected="${t.id === activeTelemetryTab}">${t.label}</button>
@@ -170,63 +159,58 @@ async function initWorkExhibition() {
   };
 
   const renderExhibition = () => {
-    const selected = projects.filter((p) => p.focus.includes("featured"));
+    const selected = projects.filter((project) => Object.hasOwn(featuredCards, project.id));
 
     gridWrap.innerHTML = selected.map((project, idx) => {
-      const isFlagship = idx === 0 && project.image === "executive";
-      let spanClass = "case-exhibit--half";
-      if (isFlagship) spanClass = "case-exhibit--flagship";
-      else if (idx === 1 || (idx === 0 && !isFlagship)) spanClass = "case-exhibit--wide";
-      else if (idx === 2) spanClass = "case-exhibit--tall";
-
+      const card = featuredCards[project.id];
+      const isFlagship = project.image === "executive";
       const imgWebp = `./assets/images/projects/${project.image}.webp`;
       const imgPng = `./assets/images/projects/${project.image}.png`;
-      const contribution = getProjectContribution(project);
+
 
       return `
-        <article class="case-exhibit ${spanClass}" data-reveal>
+        <article class="case-exhibit case-exhibit--flagship" data-reveal>
           <div class="case-exhibit__media">
             <span class="case-exhibit__type-badge">${project.role || project.category}</span>
             <picture>
               <source srcset="${imgWebp}" type="image/webp">
               <img src="${imgPng}" alt="${project.name} — ${project.category} preview" loading="${idx === 0 ? "eager" : "lazy"}" onerror="this.onerror=null;this.src='./projects/st.png';">
             </picture>
-            ${isFlagship ? renderFlagshipTelemetry() : ""}
+            ${isFlagship ? `<details class="workbook-details"><summary>Workbook metrics</summary>${renderFlagshipTelemetry()}</details>` : ""}
           </div>
           <div class="case-exhibit__body">
             <div>
               <div class="case-exhibit__header">
                 <span class="case-exhibit__domain">${String(idx + 1).padStart(2, "0")} · ${project.category}</span>
-                <span class="case-exhibit__signal">${getSignalBadge(project)}</span>
+                <span class="case-exhibit__signal">${card.signal}</span>
               </div>
-              <h3 class="case-exhibit__title">${project.name}</h3>
-              <p class="case-exhibit__summary">${project.summary || project.desc}</p>
+              <h3 class="case-exhibit__title">${card.title}</h3>
             </div>
 
             <div class="case-breakdown">
               <div class="case-breakdown__row">
                 <strong>Problem</strong>
-                <p>${project.problem}</p>
+                <p>${card.problem}</p>
               </div>
               <div class="case-breakdown__row">
-                <strong>My Contribution</strong>
-                <p>${contribution}</p>
+                <strong>My role</strong>
+                <p>${card.contribution}</p>
               </div>
-              <div class="case-breakdown__row case-breakdown__extra" ${isFlagship ? "" : "hidden"}>
-                <strong>Approach &amp; Method</strong>
+              <div class="case-breakdown__row case-breakdown__extra" hidden>
+                <strong>Approach</strong>
                 <p>${project.approach}</p>
               </div>
               <div class="case-breakdown__row">
-                <strong>Result &amp; Demonstrated Capabilities</strong>
-                <p>${project.impact}</p>
+                <strong>Result</strong>
+                <p>${card.result}</p>
               </div>
             </div>
 
-            ${!isFlagship ? `<button class="case-details-toggle" type="button" aria-expanded="false"><span>Inspect Approach &amp; Method</span>${ICONS.chevron}</button>` : ""}
+            <button class="case-details-toggle" type="button" aria-expanded="false"><span>Show approach</span>${ICONS.chevron}</button>
 
             <footer class="case-exhibit__footer">
               <div class="tag-row">
-                ${(project.stack || []).slice(0, 5).map((tag) => `<span class="tag-pill">${tag}</span>`).join("")}
+                ${(project.stack || []).slice(0, 3).map((tag) => `<span class="tag-pill">${tag}</span>`).join("")}
               </div>
               <div class="case-links">
                 ${project.links?.study ? `<a class="case-link case-link--live" href="./projects/${project.links.study}">Read the case study →</a>` : ""}
@@ -260,7 +244,7 @@ async function initWorkExhibition() {
       const expanded = expandBtn.getAttribute("aria-expanded") === "true";
       extra.hidden = expanded;
       expandBtn.setAttribute("aria-expanded", String(!expanded));
-      qs("span", expandBtn).textContent = expanded ? "Inspect Approach & Method" : "Hide Approach";
+      qs("span", expandBtn).textContent = expanded ? "Show approach" : "Hide approach";
     }
   });
 
@@ -524,7 +508,6 @@ function initContact() {
 /* ---------------- Boot Sequence ---------------- */
 document.addEventListener("DOMContentLoaded", () => {
   initMobileDrawer();
-  initHeroIntelligenceCore();
   initExperienceSection();
   initWorkExhibition();
   initIntelligenceEcosystem();
