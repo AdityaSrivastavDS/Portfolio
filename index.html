@@ -174,18 +174,38 @@ body{
  -webkit-mask-composite:source-in;mask-composite:intersect}
 .m-case.frame{--mt:110px;--mb:60px;--ms:170px}
 .wm{top:0;left:0;width:1440px;height:260px;overflow:visible;z-index:3;font:900 268px 'Inter Tight',sans-serif;letter-spacing:-6px}
-.cut{z-index:4;left:350px;top:-6px;width:820px;height:820px;transform-origin:0 0}
+.cut{z-index:4;left:350px;top:-6px;width:820px;height:820px;transform-origin:0 0;isolation:isolate}
+.cut img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:plus-lighter}
+/* One shared blend keeps the two portraits and the studio lighting in sync. */
+@property --night{syntax:"<number>";inherits:true;initial-value:0}
+.stage{--night:0;--tone:calc(var(--night) * 100%);--gold:#ffdda0}
+.stage.cycling{animation:studio-light 3s ease-in-out infinite alternate}
+@keyframes studio-light{
+  0%,35%{--night:0}
+  65%,100%{--night:1}
+}
+.stage:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--night);
+  background:radial-gradient(ellipse at 52% 68%,#878581 0%,#46474b 35%,transparent 72%),
+             linear-gradient(#0b0c10,#24262b 55%,#111216);
+}
+.cut img:first-child{opacity:calc(1 - var(--night))}
+.cut img:last-child,.photo:after{opacity:var(--night)}
+.wm stop:nth-child(2){stop-color:color-mix(in srgb,#fff0f5,#e4e7ea var(--tone))}
+.wm stop:last-child{stop-color:color-mix(in srgb,#fbd3e2,#bfc4cc var(--tone))}
 .trans,.caseplate,.cut,.wm,.script{pointer-events:none}
 .badge:has(img[hidden]):before{content:"";position:absolute;left:269px;top:0;width:44px;height:545px;background:#f9edf3;box-shadow:0 4px 15px #40102333}
 .badge:has(img[hidden]) .card{box-shadow:0 12px 32px #40102344}
-.script{z-index:6;top:148px;font:76px/1 'Caveat Brush',cursive;color:white;letter-spacing:-.5px;rotate:-8deg;transform-origin:left center;text-shadow:0 2px 14px #0003}
+.script{z-index:6;top:148px;font:76px/1 'Caveat Brush',cursive;color:color-mix(in srgb,white,var(--gold) var(--tone));letter-spacing:-.5px;rotate:-8deg;transform-origin:left center;text-shadow:0 2px 14px #0003}
 .badge{width:582px;height:1030px;transform-origin:288px 0;z-index:5;pointer-events:none}
 .badge img{width:100%;height:100%}
-.card{left:172px;top:536px;width:238px;height:392px;padding:20px 16px;color:#141615;font-size:9.5px;font-weight:700;background:white;border-radius:6px}
+.card{left:172px;top:536px;width:238px;height:392px;padding:20px 16px;color:color-mix(in srgb,#141615,#fff6e6 var(--tone));font-size:9.5px;font-weight:700;background:color-mix(in srgb,white,#18191d var(--tone));border-radius:6px}
 .card strong{font-size:30px;line-height:.95;font-weight:800;letter-spacing:-.5px}
 .card small{position:absolute;right:16px;top:62px;font-size:11px}
 .role{margin-top:12px;padding-top:5px;border-top:1px solid}
-.photo{width:92px;height:112px;margin:12px auto;border-radius:6px;background:#dfe4e1 url(assets/images/Firefly.webp) center top/170% no-repeat;box-shadow:inset 0 0 0 1px #0001}
+.photo{width:92px;height:112px;margin:12px auto;border-radius:6px;position:relative;isolation:isolate;overflow:hidden;background:#dfe4e1;box-shadow:inset 0 0 0 1px #0001}
+.photo:before,.photo:after{content:"";position:absolute;inset:0;background:#dfe4e1 url(assets/images/Firefly.webp) center top/170% no-repeat}
+.photo:after{background:#c6c8cd url(assets/images/Firefly1.webp) center top/170% no-repeat}
 .row{display:flex;justify-content:space-between;font-size:9px;padding:6px 0 3px;border-bottom:1.5px dotted}
 .row b{font-weight:600}
 .hit{left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:pointer}
@@ -223,22 +243,23 @@ body{
 .nav-pair .tag{
   display:inline-flex;align-items:center;justify-content:center;gap:.55em;
   height:2.72em;padding:0 1.12em;border-radius:100px;white-space:nowrap;
-  background:#fffafc;color:#50112e;border:1px solid #fff;
+  background:color-mix(in srgb,#fffafc,#202125 var(--tone));color:color-mix(in srgb,#50112e,#fffaf0 var(--tone));
+  border:1px solid color-mix(in srgb,white,#66676c var(--tone));
   font-weight:680;letter-spacing:-.02em;line-height:1;
   box-shadow:0 2px 0 #74183d30,0 5px 15px #77113924;
-  transition:transform .22s ease,background .22s,color .22s,box-shadow .22s
+  transition:transform .22s ease,box-shadow .22s
 }
 .tag svg{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;transition:transform .25s}
-.nav-pair .t4{background:#52102f;border-color:#52102f;color:white}
-.nav-pair .tag:is(:hover,:focus-visible){transform:translateY(-2px);background:#ffe0ed;box-shadow:0 3px 0 #75113b35,0 8px 18px #68133236}
-.nav-pair .t4:is(:hover,:focus-visible){background:#801843}
+.nav-pair .t4{background:color-mix(in srgb,#52102f,var(--gold) var(--tone));border-color:transparent;color:color-mix(in srgb,white,#151619 var(--tone))}
+.nav-pair .tag:is(:hover,:focus-visible){transform:translateY(-2px);background:color-mix(in srgb,#ffe0ed,#35363a var(--tone));box-shadow:0 3px 0 #75113b35,0 8px 18px #68133236}
+.nav-pair .t4:is(:hover,:focus-visible){background:color-mix(in srgb,#801843,#ffebc9 var(--tone))}
 .t4:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
 .t2:is(:hover,:focus-visible) svg{transform:rotate(-10deg)}
 .nav-pair .tag:active{transform:translateY(1px);box-shadow:0 1px 3px #74183d25}
 .nav-pair .tag:focus-visible{outline:3px solid white;outline-offset:3px}
 .logo,.hint{left:50%;translate:-50%;white-space:nowrap}
 .logo{top:calc(14 * var(--n));color:white;font-size:19em;letter-spacing:.14em;font-weight:600}
-.hint{left:15%;top:66%;translate:-50% -50%;display:grid;justify-items:center;gap:.28em;color:var(--wine);font:clamp(26px,3.1vw,68px)/1 'Caveat Brush',cursive}
+.hint{left:15%;top:66%;translate:-50% -50%;display:grid;justify-items:center;gap:.28em;color:color-mix(in srgb,var(--wine),var(--gold) var(--tone));font:clamp(26px,3.1vw,68px)/1 'Caveat Brush',cursive}
 .hint span{rotate:-7deg}
 .hint small{font:700 .32em/1.3 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .hint svg{width:1.85em;height:2.25em;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;animation:scroll-nudge 1.8s ease-in-out infinite}
@@ -283,7 +304,7 @@ body:not(.is-case) :is(.logo,.nav-case,.ticket,.desc){visibility:hidden}
  .wm{left:3vw;width:94vw;height:auto;top:calc(12px + max(80px,22vw))}
  .script{right:6vw;top:calc(12px + max(80px,22vw) + 14vw);font-size:10vw;rotate:-7deg}
  .badge{right:2vw;top:calc(12px + max(80px,22vw) + 9vw);scale:var(--mbs);translate:calc(294px - 13.5vw);z-index:1;font-size:16px}
- .hint{left:50%;top:auto;bottom:18px;translate:-50% 0;display:flex;gap:8px;font-size:23px;background:#fff4f8ed;padding:6px 16px;border-radius:24px;align-items:center}
+ .hint{left:50%;top:auto;bottom:18px;translate:-50% 0;display:flex;gap:8px;font-size:23px;background:color-mix(in srgb,#fff4f8ed,#16171bf5 var(--tone));padding:6px 16px;border-radius:24px;align-items:center}
  .hint span{rotate:0deg}.hint small{display:none}.hint svg{width:24px;height:32px;stroke-width:7}
  .ticket{top:62px;left:50%;translate:-50%;width:min(86vw,360px);height:auto;padding:22px 26px 16px 36px;font-size:.72px}
  .ticket h2{font-size:min(38px,10vw)}.rows div{font-size:11px}
@@ -317,7 +338,10 @@ body:not(.is-case) :is(.logo,.nav-case,.ticket,.desc){visibility:hidden}
       <defs><linearGradient id="pink" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#fff0f5" stop-opacity=".9"/><stop offset="1" stop-color="#fbd3e2" stop-opacity=".28"/></linearGradient></defs>
       <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#pink)">ADITYA</text>
     </svg>
-    <img class="cut" src="assets/images/Firefly.webp" alt="Aditya Srivastav holding a pink phone and a laptop" fetchpriority="high">
+    <div class="cut">
+      <img src="assets/images/Firefly.webp" alt="Aditya Srivastav holding a phone and a laptop" fetchpriority="high">
+      <img src="assets/images/Firefly1.webp" alt="">
+    </div>
     <div class="badge pre">
       <img alt="">
       <div class="card">
@@ -1090,7 +1114,14 @@ function enter(){
   heroIn(true);
   motion($('.hint'),{opacity:[0,1]},550,1150);
 }
-Promise.race([Promise.all([document.fonts.ready,cut.decode().catch(()=>{})]),wait(2500)]).then(()=>requestAnimationFrame(enter));
+const portraits = all('.cut img');
+const portraitReady = portraits[0].decode();
+const portraitsReady = Promise.all([portraitReady,portraits[1].decode()]).then(()=>true,()=>false);
+async function startPortraitLoop(){
+  if(await portraitsReady && !inCase && !busy) stage.classList.add('cycling');
+}
+startPortraitLoop();
+Promise.race([Promise.all([document.fonts.ready,portraitReady.catch(()=>{})]),wait(2500)]).then(()=>requestAnimationFrame(enter));
 setTimeout(enter,4000);
 for(const hit of all('.hit')) hit.onpointerenter=()=>{
   if(!busy&&!inCase&&!reduced.matches) hit.parentNode.animate({transform:[0,-6,4,-2,0].map(d=>'rotate('+d+'deg)')},{duration:1400,easing:'ease-out',composite:'add'});
@@ -1102,6 +1133,12 @@ function glide(show,ms){
   place(show);
 }
 async function dive(){
+  // Return to the pink suit during the exit so it matches the camera footage.
+  const mix=getComputedStyle(stage).getPropertyValue('--night');
+  stage.classList.remove('cycling');
+  if(Number(mix)>0&&!reduced.matches){
+    stage.animate({'--night':[mix,'0']},{duration:300,easing:'ease-in-out'});
+  }
   both('.wm',[visible,{opacity:0,transform:'translateY(-40px)'}],380,0,exit);
   both('.script',{opacity:[1,0]},380,0,exit);
   both('.badge',[visible,{opacity:0,transform:'translateY(-110%) rotate(-6deg)'}],380,0,exit);
@@ -1191,6 +1228,7 @@ async function go(direction){
     }
   }finally{
     busy=false;
+    if(!inCase) startPortraitLoop();
     frame.classList.remove('glide');
     document.body.classList.remove('busy');
   }
