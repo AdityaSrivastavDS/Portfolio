@@ -1391,6 +1391,69 @@
   color: var(--ink-dark-secondary);
 }
 
+/* Homepage Experience Split: Long-Square Cards + Right Photo */
+.experience-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(3.2rem, 5vw, 6.4rem);
+  align-items: start;
+}
+
+.experience-split .timeline-stage {
+  gap: 2.8rem;
+}
+
+.experience-split .exp-card {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(46rem, 40vw, 56rem);
+}
+
+.experience-split .exp-card__points {
+  grid-template-columns: 1fr;
+  gap: 1.05rem;
+}
+
+.experience-split .exp-card__footer {
+  margin-top: auto;
+  padding-top: 1.8rem;
+}
+
+.experience-photo-card {
+  position: sticky;
+  top: 11rem;
+}
+
+.experience-photo-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-dark-strong);
+  background: var(--bg-obsidian);
+  aspect-ratio: 1 / 1;
+  box-shadow: var(--shadow-dark);
+}
+
+.experience-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 13, 18, 0) 62%, rgba(12, 13, 18, 0.42) 100%);
+}
+
+.experience-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+.experience-photo-frame:hover img {
+  transform: scale(1.025);
+}
+
 /* ---------- 6. WORK / PROJECTS EXHIBITION ---------- */
 .work-header {
   display: flex;
@@ -2712,6 +2775,7 @@
 
   .impact-header,
   .about-grid,
+  .experience-split,
   .credentials-grid,
   .contact-grid,
   .ecosystem-stage,
@@ -2719,9 +2783,14 @@
     grid-template-columns: 1fr;
   }
 
-  .about-portrait-card {
+  .about-portrait-card,
+  .experience-photo-card {
     position: static;
     max-width: 46rem;
+  }
+
+  .experience-split .exp-card {
+    min-height: auto;
   }
 
   .lifecycle-steps {

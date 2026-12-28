@@ -5,7 +5,6 @@
 
 import {
   PROFILE,
-  PROSPECTA_LIFECYCLE,
   EXPERIENCES,
   ECOSYSTEM_DOMAINS,
   COMMUNITY_ROLES,
@@ -25,42 +24,9 @@ const ICONS = {
 
 // Mobile drawer managed via shared motion.js module
 
-/* ---------------- 3. Experience: Prospecta Lifecycle & Timeline ---------------- */
+/* ---------------- 3. Experience: Career Timeline ---------------- */
 function initExperienceSection() {
-  const lifecycleSteps = qs("#lifecycle-steps");
-  const lifecycleDetail = qs("#lifecycle-detail");
   const timelineWrap = qs("#experience-timeline");
-
-  if (lifecycleSteps && lifecycleDetail) {
-    const renderStage = (idx) => {
-      const stage = PROSPECTA_LIFECYCLE[idx];
-      qsa(".lifecycle-step", lifecycleSteps).forEach((btn, i) => {
-        btn.classList.toggle("is-active", i === idx);
-        btn.setAttribute("aria-pressed", String(i === idx));
-      });
-      lifecycleDetail.innerHTML = `
-        <p><strong style="color:var(--accent-gold);font-family:var(--font-mono);margin-right:0.8rem;">PHASE ${stage.step} · ${stage.phase.toUpperCase()}</strong> ${stage.summary}</p>
-        <div class="lifecycle-artifacts">
-          ${stage.artifacts.map((a) => `<span class="artifact-pill">${a}</span>`).join("")}
-        </div>
-      `;
-    };
-
-    lifecycleSteps.innerHTML = PROSPECTA_LIFECYCLE.map((stage, idx) => `
-      <button class="lifecycle-step ${idx === 0 ? "is-active" : ""}" type="button" data-stage="${idx}" aria-pressed="${idx === 0}">
-        <span class="lifecycle-step__num">${stage.step}</span>
-        <span class="lifecycle-step__name">${stage.phase}</span>
-      </button>
-    `).join("");
-
-    lifecycleSteps.addEventListener("click", (e) => {
-      const btn = e.target.closest(".lifecycle-step");
-      if (!btn) return;
-      renderStage(Number(btn.dataset.stage));
-    });
-
-    renderStage(0);
-  }
 
   if (timelineWrap) {
     timelineWrap.innerHTML = `
